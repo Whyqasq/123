@@ -5,57 +5,124 @@
     android:layout_height="match_parent"
     android:background="@color/ff_bg_home">
 
-    <!-- Firefox-inspired top address/search bar -->
+    <!-- Firefox Fenix Top Search Bar -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="58dp"
+        android:layout_height="64dp"
         android:orientation="horizontal"
         android:gravity="center_vertical"
-        android:paddingStart="10dp"
-        android:paddingEnd="10dp"
-        android:background="@color/ff_surface">
+        android:paddingStart="12dp"
+        android:paddingEnd="8dp"
+        android:paddingTop="6dp"
+        android:paddingBottom="6dp"
+        android:background="@color/ff_bg_home">
 
-        <EditText
-            android:id="@+id/searchInput"
+        <!-- Pill Search Container -->
+        <LinearLayout
             android:layout_width="0dp"
-            android:layout_height="44dp"
+            android:layout_height="46dp"
             android:layout_weight="1"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
             android:background="@drawable/search_bar_bg"
-            android:hint="Поиск или адрес сайта"
-            android:textColor="@color/ff_text_primary"
-            android:textColorHint="@color/ff_text_secondary"
-            android:textSize="15sp"
-            android:singleLine="true"
-            android:imeOptions="actionGo"
-            android:inputType="textUri"
-            android:paddingStart="16dp"
-            android:paddingEnd="8dp"/>
+            android:paddingStart="6dp"
+            android:paddingEnd="8dp">
 
+            <!-- Search Engine Chip (G v) -->
+            <LinearLayout
+                android:id="@+id/searchEngineChip"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:background="@drawable/search_engine_chip_bg"
+                android:paddingStart="5dp"
+                android:paddingEnd="7dp">
+
+                <TextView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:gravity="center"
+                    android:text="G"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textColor="#4285F4"
+                    android:background="@drawable/google_badge_bg"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:text="⌄"
+                    android:textSize="12sp"
+                    android:textColor="@color/ff_text_secondary"/>
+            </LinearLayout>
+
+            <EditText
+                android:id="@+id/searchInput"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@android:color/transparent"
+                android:hint="Поиск"
+                android:textColor="@color/ff_text_primary"
+                android:textColorHint="@color/ff_text_secondary"
+                android:textSize="15sp"
+                android:singleLine="true"
+                android:imeOptions="actionGo"
+                android:inputType="textUri"
+                android:paddingStart="10dp"
+                android:paddingEnd="6dp"/>
+
+            <!-- Go / Enter button inside pill -->
+            <Button
+                android:id="@+id/searchButton"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:padding="0dp"
+                android:text="↵"
+                android:textSize="18sp"
+                android:textColor="@color/ff_text_primary"
+                android:background="@android:color/transparent"
+                android:stateListAnimator="@null"
+                android:contentDescription="Поиск"/>
+        </LinearLayout>
+
+        <!-- Tab Counter Box [1] -->
         <Button
-            android:id="@+id/searchButton"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
+            android:id="@+id/tabCounterButton"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
             android:minWidth="0dp"
             android:minHeight="0dp"
-            android:layout_marginStart="6dp"
-            android:text="↵"
-            android:textSize="22sp"
+            android:padding="0dp"
+            android:layout_marginStart="12dp"
+            android:text="1"
+            android:textSize="11sp"
+            android:textStyle="bold"
             android:textColor="@color/ff_text_primary"
-            android:backgroundTint="@color/ff_button_tonal"
-            android:contentDescription="Открыть поиск"/>
+            android:background="@drawable/tab_counter_bg"
+            android:stateListAnimator="@null"
+            android:contentDescription="Вкладки"/>
 
+        <!-- Three-dots Menu / Pin Button -->
         <Button
             android:id="@+id/pinButton"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
+            android:layout_width="38dp"
+            android:layout_height="42dp"
             android:minWidth="0dp"
             android:minHeight="0dp"
-            android:layout_marginStart="4dp"
+            android:padding="0dp"
+            android:layout_marginStart="2dp"
             android:text="⋮"
             android:textSize="22sp"
+            android:textStyle="bold"
             android:textColor="@color/ff_text_primary"
-            android:backgroundTint="@color/ff_button_tonal"
-            android:contentDescription="Закрепление"/>
+            android:background="@android:color/transparent"
+            android:stateListAnimator="@null"
+            android:contentDescription="Меню и закрепление"/>
     </LinearLayout>
 
     <ProgressBar
@@ -72,77 +139,172 @@
         android:layout_height="0dp"
         android:layout_weight="1">
 
+        <!-- Firefox Home Screen (no bottom bar) -->
         <LinearLayout
             android:id="@+id/homePanel"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:orientation="vertical"
-            android:gravity="center"
-            android:padding="24dp"
+            android:paddingHorizontal="20dp"
             android:background="@color/ff_bg_home">
 
+            <!-- Top-right private browsing mask icon -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingTop="4dp">
+
+                <ImageView
+                    android:id="@+id/privateMaskIcon"
+                    android:layout_width="26dp"
+                    android:layout_height="26dp"
+                    android:layout_gravity="end"
+                    android:src="@drawable/ic_private_mask"
+                    android:contentDescription="Приватный режим"/>
+            </FrameLayout>
+
+            <!-- Firefox Logo + Wordmark -->
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="14dp"
                 android:orientation="horizontal"
-                android:gravity="center"
-                android:layout_marginTop="4dp">
+                android:gravity="center_vertical">
 
+                <ImageView
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:src="@drawable/ic_firefox_logo"
+                    android:contentDescription="Firefox"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:text="Firefox"
+                    android:textColor="@color/ff_text_primary"
+                    android:textSize="24sp"
+                    android:textStyle="bold"/>
+            </LinearLayout>
+
+            <!-- Shortcuts Row (Всеосвіта & На Урок) -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="34dp"
+                android:orientation="horizontal"
+                android:gravity="center">
+
+                <!-- Shortcut 1: Всеосвіта -->
                 <LinearLayout
-                    android:layout_width="100dp"
+                    android:layout_width="96dp"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:gravity="center">
-                    <Button
-                        android:id="@+id/vseosvitaButton"
-                        android:layout_width="62dp"
-                        android:layout_height="62dp"
-                        android:minWidth="0dp"
-                        android:minHeight="0dp"
-                        android:padding="0dp"
-                        android:text="В"
-                        android:textSize="24sp"
-                        android:textStyle="bold"
-                        android:textColor="@color/ff_accent_purple"
-                        android:background="@drawable/shortcut_circle"
-                        android:stateListAnimator="@null"
-                        android:contentDescription="Всеосвіта"/>
+
+                    <FrameLayout
+                        android:layout_width="64dp"
+                        android:layout_height="64dp"
+                        android:background="@drawable/shortcut_circle">
+
+                        <Button
+                            android:id="@+id/vseosvitaButton"
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:layout_gravity="center"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:padding="0dp"
+                            android:text="В"
+                            android:textSize="18sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/ff_accent_purple"
+                            android:background="@drawable/shortcut_tile_bg"
+                            android:stateListAnimator="@null"
+                            android:contentDescription="Всеосвіта"/>
+                    </FrameLayout>
+
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
                         android:text="Всеосвіта"
                         android:textColor="@color/ff_text_primary"
-                        android:textSize="13sp"/>
+                        android:textSize="12sp"
+                        android:maxLines="1"
+                        android:ellipsize="end"/>
                 </LinearLayout>
 
+                <!-- Shortcut 2: На Урок -->
                 <LinearLayout
-                    android:layout_width="100dp"
+                    android:layout_width="96dp"
                     android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
                     android:orientation="vertical"
                     android:gravity="center">
-                    <Button
-                        android:id="@+id/naurokButton"
-                        android:layout_width="62dp"
-                        android:layout_height="62dp"
-                        android:minWidth="0dp"
-                        android:minHeight="0dp"
-                        android:padding="0dp"
-                        android:text="У"
-                        android:textSize="24sp"
-                        android:textStyle="bold"
-                        android:textColor="@color/ff_accent_orange"
-                        android:background="@drawable/shortcut_circle"
-                        android:stateListAnimator="@null"
-                        android:contentDescription="На Урок"/>
+
+                    <FrameLayout
+                        android:layout_width="64dp"
+                        android:layout_height="64dp"
+                        android:background="@drawable/shortcut_circle">
+
+                        <Button
+                            android:id="@+id/naurokButton"
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:layout_gravity="center"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:padding="0dp"
+                            android:text="У"
+                            android:textSize="18sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/ff_accent_orange"
+                            android:background="@drawable/shortcut_tile_bg"
+                            android:stateListAnimator="@null"
+                            android:contentDescription="На Урок"/>
+                    </FrameLayout>
+
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
                         android:text="На Урок"
                         android:textColor="@color/ff_text_primary"
-                        android:textSize="13sp"/>
+                        android:textSize="12sp"
+                        android:maxLines="1"
+                        android:ellipsize="end"/>
                 </LinearLayout>
+            </LinearLayout>
+
+            <!-- Tracker Protection Pill -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="36dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:background="@drawable/shield_pill_bg"
+                android:paddingStart="16dp"
+                android:paddingEnd="18dp">
+
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:src="@drawable/ic_shield_check"
+                    android:contentDescription="Защита"/>
+
+                <TextView
+                    android:id="@+id/trackerStatusText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="Защита от отслеживания активна"
+                    android:textColor="@color/ff_text_primary"
+                    android:textSize="12sp"/>
             </LinearLayout>
         </LinearLayout>
 
@@ -162,52 +324,7 @@
         android:text="Готово"
         android:textColor="@color/ff_text_secondary"
         android:textSize="11sp"
-        android:background="@color/ff_surface"
+        android:background="@color/ff_bg_home"
         android:visibility="gone"/>
 
-    <!-- Bottom browser navigation -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="54dp"
-        android:orientation="horizontal"
-        android:gravity="center"
-        android:background="@color/ff_surface"
-        android:paddingHorizontal="18dp">
-
-        <Button
-            android:id="@+id/navBack"
-            android:layout_width="0dp"
-            android:layout_height="46dp"
-            android:layout_weight="1"
-            android:minWidth="0dp"
-            android:text="‹"
-            android:textSize="30sp"
-            android:textColor="@color/ff_text_primary"
-            android:backgroundTint="@color/ff_surface"
-            android:contentDescription="Назад"/>
-
-        <Button
-            android:id="@+id/navHome"
-            android:layout_width="0dp"
-            android:layout_height="46dp"
-            android:layout_weight="1"
-            android:minWidth="0dp"
-            android:text="⌂"
-            android:textSize="26sp"
-            android:textColor="@color/ff_text_primary"
-            android:backgroundTint="@color/ff_surface"
-            android:contentDescription="Главная"/>
-
-        <Button
-            android:id="@+id/navReload"
-            android:layout_width="0dp"
-            android:layout_height="46dp"
-            android:layout_weight="1"
-            android:minWidth="0dp"
-            android:text="⟳"
-            android:textSize="26sp"
-            android:textColor="@color/ff_text_primary"
-            android:backgroundTint="@color/ff_surface"
-            android:contentDescription="Обновить"/>
-    </LinearLayout>
 </LinearLayout>

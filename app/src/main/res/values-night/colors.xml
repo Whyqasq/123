@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="ff_bg_home">#1C1B22</color>
-    <color name="ff_surface">#2B2A33</color>
-    <color name="ff_surface_elevated">#42414D</color>
-    <color name="ff_button_tonal">#3A3846</color>
-    <color name="ff_stroke">#52525E</color>
-    <color name="ff_shortcut_stroke">#464454</color>
+    <color name="ff_surface_pill">#2B2A33</color>
+    <color name="ff_surface_chip">#1F1E25</color>
+    <color name="ff_shortcut_circle">#2B2A33</color>
+    <color name="ff_shortcut_tile">#FFFFFF</color>
+    <color name="ff_stroke">#3A3944</color>
     <color name="ff_text_primary">#FBFBFE</color>
-    <color name="ff_text_secondary">#B1B0B9</color>
+    <color name="ff_text_secondary">#9E9EA9</color>
     <color name="ff_accent_purple">#9B6BFF</color>
     <color name="ff_accent_orange">#FF8552</color>
 </resources>

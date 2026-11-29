@@ -4,7 +4,7 @@
         <item name="android:fontFamily">sans</item>
         <item name="colorAccent">@color/ff_accent_purple</item>
         <item name="android:colorAccent">@color/ff_accent_purple</item>
-        <item name="android:navigationBarColor">@color/ff_surface</item>
-        <item name="android:statusBarColor">@color/ff_surface</item>
+        <item name="android:navigationBarColor">@color/ff_bg_home</item>
+        <item name="android:statusBarColor">@color/ff_bg_home</item>
     </style>
 </resources>

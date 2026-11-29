@@ -13,10 +13,12 @@ import android.webkit.WebViewClient
 import android.widget.Button
 import android.widget.EditText
 import android.widget.LinearLayout
+import android.widget.PopupMenu
 import android.widget.ProgressBar
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatDelegate
 
 class MainActivity : AppCompatActivity() {
     private lateinit var webView: WebView
@@ -107,14 +109,12 @@ class MainActivity : AppCompatActivity() {
                 true
             } else false
         }
-        pinButton.setOnClickListener { togglePin() }
-        findViewById<Button>(R.id.navBack).setOnClickListener {
-            if (webView.canGoBack()) webView.goBack() else showHome()
+
+        findViewById<Button>(R.id.tabCounterButton).setOnClickListener {
+            showHome()
         }
-        findViewById<Button>(R.id.navHome).setOnClickListener { showHome() }
-        findViewById<Button>(R.id.navReload).setOnClickListener {
-            if (webView.visibility == View.VISIBLE) webView.reload()
-        }
+
+        pinButton.setOnClickListener { showFirefoxMenu(it) }
 
         if (savedInstanceState != null && webView.restoreState(savedInstanceState) != null) {
             homePanel.visibility = View.GONE
@@ -123,6 +123,29 @@ class MainActivity : AppCompatActivity() {
             showHome()
         }
         enterImmersiveMode()
+    }
+
+    private fun showFirefoxMenu(anchor: View) {
+        val popup = PopupMenu(this, anchor)
+        popup.menu.add(0, 1, 0, "На главную")
+        popup.menu.add(0, 2, 1, "Обновить страницу")
+        popup.menu.add(0, 3, 2, if (pinned) "Открепить экран" else "Закрепить экран")
+        popup.menu.add(0, 4, 3, "Светлая тема")
+        popup.menu.add(0, 5, 4, "Тёмная тема")
+        popup.menu.add(0, 6, 5, "Системная тема")
+
+        popup.setOnMenuItemClickListener { item ->
+            when (item.itemId) {
+                1 -> showHome()
+                2 -> if (webView.visibility == View.VISIBLE) webView.reload()
+                3 -> togglePin()
+                4 -> AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
+                5 -> AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
+                6 -> AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM)
+            }
+            true
+        }
+        popup.show()
     }
 
     private fun openPage(url: String) {
@@ -157,12 +180,10 @@ class MainActivity : AppCompatActivity() {
             if (!pinned) {
                 startLockTask()
                 pinned = true
-                pinButton.text = "Открепить"
                 Toast.makeText(this, "Режим закрепления запущен. Выход контролирует Android.", Toast.LENGTH_LONG).show()
             } else {
                 stopLockTask()
                 pinned = false
-                pinButton.text = "Закрепить"
             }
         } catch (e: Exception) {
             Toast.makeText(this, "Не удалось включить закрепление на этом устройстве.", Toast.LENGTH_LONG).show()
