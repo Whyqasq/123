@@ -1,46 +1,190 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:orientation="vertical" android:layout_width="match_parent"
-    android:layout_height="match_parent" android:background="#F4F7FB">
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F8F9FA">
 
+    <!-- Chrome-like minimal top bar -->
     <LinearLayout
-        android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:orientation="horizontal" android:gravity="center_vertical"
-        android:padding="10dp" android:background="#101D35">
-        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-            android:layout_weight="1" android:text="🛡 StudyGuard"
-            android:textColor="#FFFFFF" android:textSize="20sp" android:textStyle="bold"/>
-        <Button android:id="@+id/pinButton" android:layout_width="wrap_content"
-            android:layout_height="wrap_content" android:text="Закрепить"/>
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="12dp"
+        android:background="#F8F9FA">
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+        <Button
+            android:id="@+id/pinButton"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:minHeight="0dp"
+            android:text="Закрепить"
+            android:textAllCaps="false"
+            android:textColor="#3C4043"
+            android:backgroundTint="#E8EAED" />
     </LinearLayout>
 
+    <ProgressBar
+        android:id="@+id/progressBar"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="3dp"
+        android:max="100"
+        android:visibility="gone" />
+
     <LinearLayout
-        android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:orientation="horizontal" android:padding="6dp">
-        <Button android:id="@+id/vseosvitaButton" android:layout_width="0dp"
-            android:layout_height="wrap_content" android:layout_weight="1"
-            android:text="Всеосвіта"/>
-        <Button android:id="@+id/naurokButton" android:layout_width="0dp"
-            android:layout_height="wrap_content" android:layout_weight="1"
-            android:text="На Урок"/>
-        <Button android:id="@+id/homeButton" android:layout_width="wrap_content"
-            android:layout_height="wrap_content" android:text="Домой"/>
+        android:id="@+id/homePanel"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:paddingBottom="24dp">
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="StudyGuard"
+            android:textColor="#202124"
+            android:textSize="36sp"
+            android:textStyle="bold"
+            android:fontFamily="sans"
+            android:layout_marginBottom="28dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingStart="18dp"
+            android:paddingEnd="8dp"
+            android:background="@drawable/search_bar_bg"
+            android:elevation="2dp">
+            <EditText
+                android:id="@+id/searchInput"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@android:color/transparent"
+                android:hint="Поиск в интернете или адрес сайта"
+                android:textColor="#202124"
+                android:textColorHint="#80868B"
+                android:textSize="15sp"
+                android:singleLine="true"
+                android:imeOptions="actionGo"
+                android:inputType="textUri"
+                android:padding="0dp" />
+            <Button
+                android:id="@+id/searchButton"
+                android:layout_width="48dp"
+                android:layout_height="44dp"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:text="⌕"
+                android:textSize="24sp"
+                android:textColor="#5F6368"
+                android:backgroundTint="#FFFFFF"
+                android:contentDescription="Искать" />
+        </LinearLayout>
+
+        <!-- Chrome-style new-tab shortcuts: round icons with captions, no section banner -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginTop="28dp">
+            <LinearLayout
+                android:layout_width="96dp"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center">
+                <Button
+                    android:id="@+id/vseosvitaButton"
+                    android:layout_width="60dp"
+                    android:layout_height="60dp"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:padding="0dp"
+                    android:text="В"
+                    android:textSize="24sp"
+                    android:textStyle="bold"
+                    android:textColor="#4285F4"
+                    android:background="@drawable/shortcut_circle"
+                    android:stateListAnimator="@null"
+                    android:elevation="1dp"
+                    android:contentDescription="Всеосвіта" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="9dp"
+                    android:text="Всеосвіта"
+                    android:textColor="#3C4043"
+                    android:textSize="13sp" />
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="96dp"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center">
+                <Button
+                    android:id="@+id/naurokButton"
+                    android:layout_width="60dp"
+                    android:layout_height="60dp"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:padding="0dp"
+                    android:text="У"
+                    android:textSize="24sp"
+                    android:textStyle="bold"
+                    android:textColor="#34A853"
+                    android:background="@drawable/shortcut_circle"
+                    android:stateListAnimator="@null"
+                    android:elevation="1dp"
+                    android:contentDescription="На Урок" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="9dp"
+                    android:text="На Урок"
+                    android:textColor="#3C4043"
+                    android:textSize="13sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
     </LinearLayout>
 
-    <ProgressBar android:id="@+id/progressBar" style="?android:attr/progressBarStyleHorizontal"
-        android:layout_width="match_parent" android:layout_height="3dp"
-        android:max="100" android:visibility="gone"/>
+    <TextView
+        android:id="@+id/statusText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="5dp"
+        android:text="StudyGuard"
+        android:textColor="#5F6368"
+        android:textSize="12sp"
+        android:visibility="gone" />
 
-    <TextView android:id="@+id/statusText" android:layout_width="match_parent"
-        android:layout_height="wrap_content" android:paddingHorizontal="12dp"
-        android:paddingVertical="5dp" android:text="Выбери образовательную платформу"
-        android:textColor="#334155" android:textSize="12sp"/>
-
-    <WebView android:id="@+id/webView" android:layout_width="match_parent"
-        android:layout_height="0dp" android:layout_weight="1"/>
-
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:padding="6dp" android:gravity="center"
-        android:text="StudyGuard не отключает контроль сайтов и не скрывает переключение приложений."
-        android:textColor="#64748B" android:textSize="10sp"/>
+    <WebView
+        android:id="@+id/webView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:visibility="gone" />
 </LinearLayout>

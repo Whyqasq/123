@@ -11,6 +11,9 @@ import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.Button
+import android.widget.EditText
+import android.widget.LinearLayout
+import android.view.inputmethod.EditorInfo
 import android.widget.ProgressBar
 import android.widget.TextView
 import android.widget.Toast
@@ -20,6 +23,8 @@ class MainActivity : Activity() {
     private lateinit var statusText: TextView
     private lateinit var progressBar: ProgressBar
     private lateinit var pinButton: Button
+    private lateinit var homePanel: LinearLayout
+    private lateinit var searchInput: EditText
     private var pinned = false
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -31,6 +36,8 @@ class MainActivity : Activity() {
         statusText = findViewById(R.id.statusText)
         progressBar = findViewById(R.id.progressBar)
         pinButton = findViewById(R.id.pinButton)
+        homePanel = findViewById(R.id.homePanel)
+        searchInput = findViewById(R.id.searchInput)
 
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
 
@@ -61,6 +68,8 @@ class MainActivity : Activity() {
             override fun onPageFinished(view: WebView?, url: String?) {
                 super.onPageFinished(view, url)
                 statusText.text = url ?: "Страница загружена"
+                homePanel.visibility = View.GONE
+                webView.visibility = View.VISIBLE
                 CookieManager.getInstance().flush()
             }
 
@@ -86,22 +95,53 @@ class MainActivity : Activity() {
         }
 
         findViewById<Button>(R.id.vseosvitaButton).setOnClickListener {
-            webView.loadUrl("https://vseosvita.ua/")
+            openPage("https://vseosvita.ua/")
         }
         findViewById<Button>(R.id.naurokButton).setOnClickListener {
-            webView.loadUrl("https://naurok.com.ua/")
+            openPage("https://naurok.com.ua/")
         }
-        findViewById<Button>(R.id.homeButton).setOnClickListener {
-            webView.loadUrl("https://www.google.com/")
+        findViewById<Button>(R.id.searchButton).setOnClickListener { performSearch() }
+        searchInput.setOnEditorActionListener { _, actionId, _ ->
+            if (actionId == EditorInfo.IME_ACTION_GO || actionId == EditorInfo.IME_ACTION_SEARCH) {
+                performSearch()
+                true
+            } else false
         }
         pinButton.setOnClickListener { togglePin() }
 
-        if (savedInstanceState != null) {
-            webView.restoreState(savedInstanceState)
+        if (savedInstanceState != null && webView.restoreState(savedInstanceState) != null) {
+            homePanel.visibility = View.GONE
+            webView.visibility = View.VISIBLE
         } else {
-            webView.loadUrl("https://vseosvita.ua/")
+            showHome()
         }
         enterImmersiveMode()
+    }
+
+    private fun openPage(url: String) {
+        homePanel.visibility = View.GONE
+        webView.visibility = View.VISIBLE
+        webView.loadUrl(url)
+    }
+
+    private fun performSearch() {
+        val query = searchInput.text.toString().trim()
+        if (query.isEmpty()) return
+        val looksLikeUrl = query.contains(".") && !query.contains(" ")
+        val url = if (looksLikeUrl) {
+            if (query.startsWith("http://") || query.startsWith("https://")) query else "https://$query"
+        } else {
+            "https://www.google.com/search?q=" + java.net.URLEncoder.encode(query, "UTF-8")
+        }
+        openPage(url)
+    }
+
+    private fun showHome() {
+        webView.stopLoading()
+        webView.visibility = View.GONE
+        homePanel.visibility = View.VISIBLE
+        statusText.visibility = View.GONE
+        searchInput.setText("")
     }
 
     private fun togglePin() {
@@ -146,8 +186,9 @@ class MainActivity : Activity() {
 
     @Deprecated("Deprecated in Android")
     override fun onBackPressed() {
-        if (webView.canGoBack()) webView.goBack()
-        else Toast.makeText(this, "Нажми «Домой» или выбери платформу.", Toast.LENGTH_SHORT).show()
+        if (webView.visibility == View.VISIBLE && webView.canGoBack()) webView.goBack()
+        else if (webView.visibility == View.VISIBLE) showHome()
+        else Toast.makeText(this, "Выбери платформу или введи запрос.", Toast.LENGTH_SHORT).show()
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
