@@ -108,6 +108,13 @@ class MainActivity : Activity() {
             } else false
         }
         pinButton.setOnClickListener { togglePin() }
+        findViewById<Button>(R.id.navBack).setOnClickListener {
+            if (webView.canGoBack()) webView.goBack() else showHome()
+        }
+        findViewById<Button>(R.id.navHome).setOnClickListener { showHome() }
+        findViewById<Button>(R.id.navReload).setOnClickListener {
+            if (webView.visibility == View.VISIBLE) webView.reload()
+        }
 
         if (savedInstanceState != null && webView.restoreState(savedInstanceState) != null) {
             homePanel.visibility = View.GONE
@@ -121,6 +128,7 @@ class MainActivity : Activity() {
     private fun openPage(url: String) {
         homePanel.visibility = View.GONE
         webView.visibility = View.VISIBLE
+        searchInput.setText(url)
         webView.loadUrl(url)
     }
 
