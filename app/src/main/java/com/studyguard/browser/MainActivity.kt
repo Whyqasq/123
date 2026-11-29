@@ -1,10 +1,10 @@
 package com.studyguard.browser
 
 import android.annotation.SuppressLint
-import android.app.Activity
 import android.os.Bundle
 import android.view.View
 import android.view.WindowManager
+import android.view.inputmethod.EditorInfo
 import android.webkit.CookieManager
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
@@ -13,12 +13,12 @@ import android.webkit.WebViewClient
 import android.widget.Button
 import android.widget.EditText
 import android.widget.LinearLayout
-import android.view.inputmethod.EditorInfo
 import android.widget.ProgressBar
 import android.widget.TextView
 import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
 
-class MainActivity : Activity() {
+class MainActivity : AppCompatActivity() {
     private lateinit var webView: WebView
     private lateinit var statusText: TextView
     private lateinit var progressBar: ProgressBar
@@ -155,8 +155,6 @@ class MainActivity : Activity() {
     private fun togglePin() {
         try {
             if (!pinned) {
-                // On a normal phone Android may show screen-pinning UI.
-                // Full kiosk enforcement requires device-owner provisioning.
                 startLockTask()
                 pinned = true
                 pinButton.text = "Открепить"

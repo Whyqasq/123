@@ -3,7 +3,7 @@
     android:orientation="vertical"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F7F5FF">
+    android:background="@color/ff_bg_home">
 
     <!-- Firefox-inspired top address/search bar -->
     <LinearLayout
@@ -13,7 +13,7 @@
         android:gravity="center_vertical"
         android:paddingStart="10dp"
         android:paddingEnd="10dp"
-        android:background="#E9E3F5">
+        android:background="@color/ff_surface">
 
         <EditText
             android:id="@+id/searchInput"
@@ -22,8 +22,8 @@
             android:layout_weight="1"
             android:background="@drawable/search_bar_bg"
             android:hint="Поиск или адрес сайта"
-            android:textColor="#2B1B3D"
-            android:textColorHint="#766B85"
+            android:textColor="@color/ff_text_primary"
+            android:textColorHint="@color/ff_text_secondary"
             android:textSize="15sp"
             android:singleLine="true"
             android:imeOptions="actionGo"
@@ -40,8 +40,8 @@
             android:layout_marginStart="6dp"
             android:text="↵"
             android:textSize="22sp"
-            android:textColor="#2B1B3D"
-            android:backgroundTint="#D9CBEF"
+            android:textColor="@color/ff_text_primary"
+            android:backgroundTint="@color/ff_button_tonal"
             android:contentDescription="Открыть поиск"/>
 
         <Button
@@ -53,8 +53,8 @@
             android:layout_marginStart="4dp"
             android:text="⋮"
             android:textSize="22sp"
-            android:textColor="#2B1B3D"
-            android:backgroundTint="#D9CBEF"
+            android:textColor="@color/ff_text_primary"
+            android:backgroundTint="@color/ff_button_tonal"
             android:contentDescription="Закрепление"/>
     </LinearLayout>
 
@@ -64,6 +64,7 @@
         android:layout_width="match_parent"
         android:layout_height="3dp"
         android:max="100"
+        android:progressTint="@color/ff_accent_purple"
         android:visibility="gone"/>
 
     <FrameLayout
@@ -78,7 +79,7 @@
             android:orientation="vertical"
             android:gravity="center"
             android:padding="24dp"
-            android:background="#F7F5FF">
+            android:background="@color/ff_bg_home">
 
             <LinearLayout
                 android:layout_width="wrap_content"
@@ -102,7 +103,7 @@
                         android:text="В"
                         android:textSize="24sp"
                         android:textStyle="bold"
-                        android:textColor="#7542E8"
+                        android:textColor="@color/ff_accent_purple"
                         android:background="@drawable/shortcut_circle"
                         android:stateListAnimator="@null"
                         android:contentDescription="Всеосвіта"/>
@@ -111,7 +112,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
                         android:text="Всеосвіта"
-                        android:textColor="#2B1B3D"
+                        android:textColor="@color/ff_text_primary"
                         android:textSize="13sp"/>
                 </LinearLayout>
 
@@ -130,7 +131,7 @@
                         android:text="У"
                         android:textSize="24sp"
                         android:textStyle="bold"
-                        android:textColor="#FF7139"
+                        android:textColor="@color/ff_accent_orange"
                         android:background="@drawable/shortcut_circle"
                         android:stateListAnimator="@null"
                         android:contentDescription="На Урок"/>
@@ -139,7 +140,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
                         android:text="На Урок"
-                        android:textColor="#2B1B3D"
+                        android:textColor="@color/ff_text_primary"
                         android:textSize="13sp"/>
                 </LinearLayout>
             </LinearLayout>
@@ -159,9 +160,9 @@
         android:paddingHorizontal="12dp"
         android:paddingVertical="4dp"
         android:text="Готово"
-        android:textColor="#766B85"
+        android:textColor="@color/ff_text_secondary"
         android:textSize="11sp"
-        android:background="#E9E3F5"
+        android:background="@color/ff_surface"
         android:visibility="gone"/>
 
     <!-- Bottom browser navigation -->
@@ -170,7 +171,7 @@
         android:layout_height="54dp"
         android:orientation="horizontal"
         android:gravity="center"
-        android:background="#E9E3F5"
+        android:background="@color/ff_surface"
         android:paddingHorizontal="18dp">
 
         <Button
@@ -181,8 +182,8 @@
             android:minWidth="0dp"
             android:text="‹"
             android:textSize="30sp"
-            android:textColor="#2B1B3D"
-            android:backgroundTint="#E9E3F5"
+            android:textColor="@color/ff_text_primary"
+            android:backgroundTint="@color/ff_surface"
             android:contentDescription="Назад"/>
 
         <Button
@@ -193,8 +194,8 @@
             android:minWidth="0dp"
             android:text="⌂"
             android:textSize="26sp"
-            android:textColor="#2B1B3D"
-            android:backgroundTint="#E9E3F5"
+            android:textColor="@color/ff_text_primary"
+            android:backgroundTint="@color/ff_surface"
             android:contentDescription="Главная"/>
 
         <Button
@@ -205,8 +206,8 @@
             android:minWidth="0dp"
             android:text="⟳"
             android:textSize="26sp"
-            android:textColor="#2B1B3D"
-            android:backgroundTint="#E9E3F5"
+            android:textColor="@color/ff_text_primary"
+            android:backgroundTint="@color/ff_surface"
             android:contentDescription="Обновить"/>
     </LinearLayout>
 </LinearLayout>

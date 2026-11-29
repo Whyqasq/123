@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ff_bg_home">#F7F5FF</color>
+    <color name="ff_surface">#E9E3F5</color>
+    <color name="ff_surface_elevated">#FFFFFF</color>
+    <color name="ff_button_tonal">#D9CBEF</color>
+    <color name="ff_stroke">#D9CBEF</color>
+    <color name="ff_shortcut_stroke">#E3D8F6</color>
+    <color name="ff_text_primary">#2B1B3D</color>
+    <color name="ff_text_secondary">#766B85</color>
+    <color name="ff_accent_purple">#7542E8</color>
+    <color name="ff_accent_orange">#FF7139</color>
+</resources>
