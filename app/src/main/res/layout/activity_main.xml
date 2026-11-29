@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical" android:layout_width="match_parent"
+    android:layout_height="match_parent" android:background="#F4F7FB">
+
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:padding="10dp" android:background="#101D35">
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="🛡 StudyGuard"
+            android:textColor="#FFFFFF" android:textSize="20sp" android:textStyle="bold"/>
+        <Button android:id="@+id/pinButton" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:text="Закрепить"/>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:padding="6dp">
+        <Button android:id="@+id/vseosvitaButton" android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_weight="1"
+            android:text="Всеосвіта"/>
+        <Button android:id="@+id/naurokButton" android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_weight="1"
+            android:text="На Урок"/>
+        <Button android:id="@+id/homeButton" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:text="Домой"/>
+    </LinearLayout>
+
+    <ProgressBar android:id="@+id/progressBar" style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent" android:layout_height="3dp"
+        android:max="100" android:visibility="gone"/>
+
+    <TextView android:id="@+id/statusText" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:paddingHorizontal="12dp"
+        android:paddingVertical="5dp" android:text="Выбери образовательную платформу"
+        android:textColor="#334155" android:textSize="12sp"/>
+
+    <WebView android:id="@+id/webView" android:layout_width="match_parent"
+        android:layout_height="0dp" android:layout_weight="1"/>
+
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:padding="6dp" android:gravity="center"
+        android:text="StudyGuard не отключает контроль сайтов и не скрывает переключение приложений."
+        android:textColor="#64748B" android:textSize="10sp"/>
+</LinearLayout>
